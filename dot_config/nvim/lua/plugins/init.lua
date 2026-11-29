@@ -1,5 +1,7 @@
 -- プラグインは vim.pack.add でまとめて登録し、その後グループごとに設定する。
 vim.pack.add({
+	"https://github.com/craftzdog/solarized-osaka.nvim",
+	"https://github.com/nvim-mini/mini.icons",
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 })
 
