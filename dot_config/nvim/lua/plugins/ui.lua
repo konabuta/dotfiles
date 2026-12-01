@@ -10,6 +10,45 @@ icons.setup()
 icons.mock_nvim_web_devicons()
 
 require("utils.tabline").setup()
+require("utils.statusline").setup()
+
+-- 検索、通知、編集時の表示に使う Snacks の機能。
+require("snacks").setup({
+	picker = {
+		enabled = true,
+		-- 0 件のときも一覧を開き、キー入力が反映されたことが分かるようにする。
+		sources = {
+			diagnostics = { show_empty = true },
+			notifications = { show_empty = true },
+			git_diff = { show_empty = true },
+		},
+	},
+	notifier = { enabled = true, timeout = 5000, top_down = false, height = { max = 0.3 } },
+	indent = { enabled = true },
+	statuscolumn = { enabled = true },
+	words = { enabled = true },
+	scroll = { enabled = false },
+})
+require("utils.words").setup()
+
+-- 各ウィンドウの右上にファイル名を表示し、カーソルの行に重なるときは隠す。
+require("incline").setup({
+	window = {
+		margin = { vertical = 0 },
+		overlap = { borders = false },
+	},
+	hide = { cursorline = "focused_win" },
+	render = function(props)
+		local path = vim.api.nvim_buf_get_name(props.buf)
+		local modified = vim.bo[props.buf].modified and " [+]" or ""
+		if path == "" then
+			return "[No Name]" .. modified
+		end
+
+		local icon, highlight = icons.get("file", path)
+		return { { icon, group = highlight }, " ", vim.fn.strtrans(vim.fs.basename(path)), modified }
+	end,
+})
 
 -- 「:」の入力欄を横中央、画面の上から20%の位置に表示する。
 require("tiny-cmdline").setup({

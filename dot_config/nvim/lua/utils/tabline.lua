@@ -20,14 +20,23 @@ local function buffer_label(buf)
 		return modified .. "[No Name]"
 	end
 
+	if vim.bo[buf].filetype == "oil" then
+		local dir = require("oil").get_current_dir(buf)
+		local label = dir and vim.fn.fnamemodify(vim.fs.normalize(dir), ":~") or path
+		local length = vim.fn.strchars(label, 1)
+		if length > 20 then
+			label = "..." .. vim.fn.strcharpart(label, length - 17, 17, 1)
+		end
+		return modified .. vim.fn.strtrans(label)
+	end
+
 	local name = vim.fs.basename(path)
 	if vim.fn.strchars(name, 1) > 20 then
 		name = vim.fn.strcharpart(name, 0, 17, 1) .. "..."
 	end
 
 	local icon = require("mini.icons").get("file", path)
-	-- ファイル名に含まれる % をタブラインの書式として解釈させない。
-	return modified .. icon .. " " .. vim.fn.strtrans(name):gsub("%%", "%%%%")
+	return modified .. icon .. " " .. vim.fn.strtrans(name)
 end
 
 function M.render()
@@ -42,7 +51,9 @@ function M.render()
 		-- 左右に下向きの三角形を置き、台形のタブを作る。
 		local left_edge = edge_hl .. "\u{e0ba}"
 		local right_edge = edge_hl .. "\u{e0b8}"
-		tabs[index] = ("%%%dT%s%s   %s   %s%%T"):format(index, left_edge, label_hl, buffer_label(buf), right_edge)
+		-- パスやファイル名の % をタブラインの書式として解釈させない。
+		local label = buffer_label(buf):gsub("%%", "%%%%")
+		tabs[index] = ("%%%dT%s%s   %s   %s%%T"):format(index, left_edge, label_hl, label, right_edge)
 	end
 	return table.concat(tabs) .. "%#TabLineFill#%="
 end
