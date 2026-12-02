@@ -11,6 +11,7 @@ chezmoi がリポジトリ内のファイルをホームディレクトリに配
 | Fish（macOS） | [`dot_config/private_fish/config-mac.fish`](dot_config/private_fish/config-mac.fish) | `~/.config/fish/config-mac.fish` | Homebrew の環境設定や、`eza`・`bat`・`fzf` の設定。 |
 | Fisher | [`dot_config/private_fish/fish_plugins`](dot_config/private_fish/fish_plugins) | `~/.config/fish/fish_plugins` | Fisher で管理する Fish プラグインの一覧。 |
 | Homebrew | [`dot_config/Brewfile`](dot_config/Brewfile) | `~/.config/Brewfile` | macOS で使うコマンド、アプリ、フォントの一覧。 |
+| Lazygit | [`dot_config/lazygit/config.yml`](dot_config/lazygit/config.yml) | `~/.config/lazygit/config.yml` | 差分の delta 表示、マウスと自動フェッチ、Files パネルでの `C`（`git cz`）。 |
 | Herdr | [`dot_config/herdr/config.toml`](dot_config/herdr/config.toml) | `~/.config/herdr/config.toml` | テーマ、端末表示、サイドバー、ペインやワークスペースの操作キー。 |
 | Karabiner-Elements | [`dot_config/private_karabiner/private_karabiner.json`](dot_config/private_karabiner/private_karabiner.json) | `~/.config/karabiner/karabiner.json` | キーボード入力の割り当てを変えるルール。 |
 
@@ -24,8 +25,18 @@ chezmoi がリポジトリ内のファイルをホームディレクトリに配
 | [`lua/config/autocmds.lua`](dot_config/nvim/lua/config/autocmds.lua) | ヤンク時の強調と、操作中のウィンドウのカーソル行表示。 |
 | [`lua/config/commands.lua`](dot_config/nvim/lua/config/commands.lua)・[`workarounds.lua`](dot_config/nvim/lua/config/workarounds.lua) | ユーザー定義コマンドや Neovim の回避設定を追加する場所。 |
 | [`lua/plugins/`](dot_config/nvim/lua/plugins/) | `init.lua` でプラグインを登録し、`ui.lua` でコマンド入力欄を設定します。プラグイン用のキーは `keymaps.lua` に追加します。 |
+| [`lua/plugins/git.lua`](dot_config/nvim/lua/plugins/git.lua) | Git の変更マーク、blame、バッファ内の差分、CodeDiff、`:GitLink` の設定。 |
+| [`lua/plugins/ai.lua`](dot_config/nvim/lua/plugins/ai.lua) | GitHub Copilot のインライン補完と対象バッファの設定。 |
 | [`lua/utils/init.lua`](dot_config/nvim/lua/utils/init.lua) | 共通ヘルパーを公開する場所。 |
 | [`dot_gitignore`](dot_config/nvim/dot_gitignore) | 配置先では `.gitignore` になります。Neovim のプラグインロックファイルをローカルの Git 管理から除外します。 |
+
+Lazygit で差分を表示するには `delta`（Brewfile の `git-delta`）が必要です。Files パネルの `C` を使うには、`git cz` を実行できるように Commitizen をセットアップします。
+
+### Copilot を使い始める
+
+Neovim で `:Copilot auth` を実行して GitHub アカウントを認証します。挿入モードで候補が表示されたら、`Ctrl+l` で候補全体、`Alt+l` で単語、`Alt+Shift+l` で1行を確定できます。`Alt+]` / `Alt+[` で候補を切り替え、`Ctrl+]` で候補を消します。
+
+macOS では、使用するターミナルが Option を Alt として送るよう設定します。iTerm2 なら **Settings → Profiles → Keys** で使う側の Option キーを **Esc+** に設定します。[iTerm2 のキー設定](https://iterm2.com/3.3/documentation-preferences-profiles-keys.html)
 
 ## CI のしくみ
 
