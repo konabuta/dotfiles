@@ -1,0 +1,17 @@
+gui:
+  mouseEvents: false
+git:
+  autoFetch: false
+  diffRenderers:
+    - command: delta --dark --paging=never --syntax-theme="Solarized (dark)"
+os:
+  editPreset: nvim
+keybinding:
+  files:
+    commitChangesWithEditor: <disabled>
+customCommands:
+  - key: C
+    context: files
+    command: git cz
+    description: Commit with Commitizen
+    output: terminal

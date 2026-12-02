@@ -16,6 +16,11 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/stevearc/oil.nvim",
+	"https://github.com/lewis6991/gitsigns.nvim",
+	{ src = "https://github.com/craftzdog/mini.diff", version = "feat/grouping" },
+	"https://github.com/esmuellert/codediff.nvim",
+	"https://github.com/linrongbin16/gitlinker.nvim",
+	"https://github.com/zbirenbaum/copilot.lua",
 })
 
 require("plugins.ui")
@@ -24,5 +29,6 @@ require("plugins.syntax")
 require("plugins.completion")
 require("plugins.lsp")
 require("plugins.formatting")
+require("plugins.git")
 -- プラグイン用のキーマップは各グループの設定後に読み込む。
 require("plugins.keymaps")

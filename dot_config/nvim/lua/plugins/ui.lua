@@ -28,6 +28,11 @@ require("snacks").setup({
 	statuscolumn = { enabled = true },
 	words = { enabled = true },
 	scroll = { enabled = false },
+	lazygit = {
+		enabled = true,
+		config = { os = { edit = require("utils.lazygit").edit_command } },
+		theme = { activeBorderColor = { fg = "WarningMsg", bold = true } },
+	},
 })
 require("utils.words").setup()
 

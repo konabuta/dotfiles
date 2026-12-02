@@ -4,9 +4,8 @@ local map = vim.keymap.set
 map("n", "<leader>ss", "<cmd>split<cr>", { desc = "Split horizontally" })
 -- Space → s → v は左右分割。
 map("n", "<leader>sv", "<cmd>vsplit<cr>", { desc = "Split vertically" })
--- 分割間の移動は Space → h（左）、j（下）、k（上）、l（右）。
+-- 分割間の移動は Space → h（左）、k（上）、l（右）。下は sj。
 map("n", "<leader>h", "<C-w>h", { desc = "Focus left window" })
-map("n", "<leader>j", "<C-w>j", { desc = "Focus lower window" })
 map("n", "<leader>k", "<C-w>k", { desc = "Focus upper window" })
 map("n", "<leader>l", "<C-w>l", { desc = "Focus right window" })
 
@@ -51,3 +50,13 @@ map("n", "<leader>bd", function()
 		end
 	end
 end, { desc = "Close hidden buffers without unsaved changes" })
+
+-- エージェントに渡すファイルの位置とコードをクリップボードへコピーする。
+local editor = require("utils.editor")
+map("n", "<leader>yf", function()
+	editor.copy_file_location(false)
+end, { desc = "Copy relative file path and line" })
+map("n", "<leader>yp", function()
+	editor.copy_file_location(true)
+end, { desc = "Copy absolute file path and line" })
+map("x", "<leader>cc", editor.copy_selection_as_code_block, { desc = "Copy selection as Markdown code block" })

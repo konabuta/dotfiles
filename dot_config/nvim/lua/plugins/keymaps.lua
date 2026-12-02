@@ -127,6 +127,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("ConfigLspKeymaps", { clear = true }),
 	desc = "Set LSP keymaps",
 	callback = function(event)
+		local client = vim.lsp.get_client_by_id(event.data.client_id)
+		if client and client.name == "copilot" then
+			return
+		end
+
 		local function map(mode, keys, action, desc)
 			vim.keymap.set(mode, keys, action, { buffer = event.buf, desc = desc })
 		end
@@ -157,3 +162,50 @@ vim.keymap.set("n", "<leader>f", function()
 end, { desc = "Format current buffer" })
 
 vim.keymap.set("n", "<leader>cl", "<Cmd>checkhealth vim.lsp<CR>", { desc = "Show LSP info" })
+
+-- Git の変更箇所、履歴、Lazygit を開く。
+local signs = require("gitsigns")
+vim.keymap.set("n", "<leader>gb", signs.blame_line, { desc = "Blame current line" })
+vim.keymap.set("n", "<leader>gB", signs.blame, { desc = "Blame current buffer" })
+vim.keymap.set("n", "<leader>go", require("utils.git").open_blame_revision, { desc = "Open file at blamed commit" })
+vim.keymap.set("n", "<leader>gs", function()
+	local hunks = signs.get_hunks()
+	if hunks and #hunks > 0 then
+		signs.stage_buffer()
+	elseif hunks then
+		signs.reset_buffer_index()
+	end
+end, { desc = "Stage or unstage current buffer" })
+vim.keymap.set("n", "<leader>gh", signs.stage_hunk, { desc = "Stage or unstage current hunk" })
+
+vim.keymap.set("n", "<leader>gd", require("mini.diff").toggle_overlay, { desc = "Toggle inline Git diff" })
+vim.keymap.set("n", "]c", function()
+	return vim.wo.diff and "]c" or "<Cmd>lua MiniDiff.goto_hunk('next')<CR>"
+end, { expr = true, desc = "Jump to next change" })
+vim.keymap.set("n", "[c", function()
+	return vim.wo.diff and "[c" or "<Cmd>lua MiniDiff.goto_hunk('prev')<CR>"
+end, { expr = true, desc = "Jump to previous change" })
+
+vim.keymap.set("n", "<leader>dv", "<Cmd>CodeDiff<CR>", { desc = "Toggle side-by-side Git diff" })
+vim.keymap.set("n", "<leader>dh", "<Cmd>CodeDiff history %<CR>", { desc = "Show current file history" })
+vim.keymap.set("n", "<leader>dH", "<Cmd>CodeDiff history<CR>", { desc = "Show Git repository history" })
+vim.keymap.set("n", ";g", require("utils.lazygit").open, { desc = "Open Lazygit" })
+
+-- Copilot に挿入モードのバッファローカルなキーを登録させる。
+local copilot = require("plugins.ai")
+copilot.suggestion.keymap = {
+	accept = "<C-l>",
+	accept_word = "<M-l>",
+	accept_line = "<M-S-l>",
+	next = "<M-]>",
+	prev = "<M-[>",
+	dismiss = "<C-]>",
+}
+require("copilot").setup(copilot)
+
+vim.keymap.set(
+	"n",
+	"<leader>j",
+	require("utils.editor").preview_package_json,
+	{ desc = "Preview project package.json" }
+)
