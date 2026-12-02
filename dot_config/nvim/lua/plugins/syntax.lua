@@ -71,3 +71,22 @@ vim.api.nvim_create_autocmd("PackChanged", {
 		end
 	end,
 })
+
+-- コメントの TODO や FIXME をプラグイン既定の見た目で強調する。
+require("todo-comments").setup()
+
+-- 色コードはひとつのプラグインで背景色として表示する。
+vim.lsp.document_color.enable(false)
+
+require("nvim-highlight-colors").setup({
+	render = "background",
+	enable_hex = true,
+	enable_rgb = true,
+	enable_hsl = true,
+	enable_ansi = true,
+	enable_xterm256 = true,
+	enable_xtermTrueColor = true,
+	enable_var_usage = true,
+	enable_named_colors = false,
+	enable_tailwind = false,
+})
