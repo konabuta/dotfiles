@@ -1,5 +1,9 @@
 # dotfiles
 
+## キーマップを作る
+
+Neovim・Lazygit の設定から PRD、チートシートアプリ、デスクトップ壁紙を作るための Codex スキルとテンプレートをまとめています。[使い方と編集元](keymaps/README.md)
+
 ## ローカルの `~/.config` と GitHub の連携
 
 Git は `~/.local/share/chezmoi/` にある dotfiles リポジトリの変更履歴を管理し、各アプリは `~/.config/` にあるファイルを読みます。両者をつなぐのが chezmoi です。たとえば `chezmoi apply` は、リポジトリの [`dot_config/nvim/init.lua`](dot_config/nvim/init.lua) を `~/.config/nvim/init.lua` にコピーします。配置先を直接編集したときは `chezmoi add` で変更をリポジトリに取り込みます。
