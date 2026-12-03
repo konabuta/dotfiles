@@ -2,7 +2,7 @@
 
 ## キーマップを作る
 
-Neovim・Lazygit の設定から PRD、チートシートアプリ、デスクトップ壁紙を作るための Codex スキルとテンプレートをまとめています。[使い方と編集元](keymaps/README.md)
+Neovim・Lazygit の設定から PRD、チートシートアプリ、デスクトップ壁紙を作るための Codex・GitHub Copilot 共通のスキルとテンプレートをまとめています。[使い方と編集元](keymaps/README.md)
 
 ## ローカルの `~/.config` と GitHub の連携
 
