@@ -1,8 +1,47 @@
 # dotfiles
 
-## 管理している設定ファイル
+## ローカルの `~/.config` と GitHub の連携
 
-chezmoi がリポジトリ内のファイルをホームディレクトリに配置します。変更するときは、表の「リポジトリ内」を開きます。
+Git は `~/.local/share/chezmoi/` にある dotfiles リポジトリの変更履歴を管理し、各アプリは `~/.config/` にあるファイルを読みます。両者をつなぐのが chezmoi です。たとえば `chezmoi apply` は、リポジトリの [`dot_config/nvim/init.lua`](dot_config/nvim/init.lua) を `~/.config/nvim/init.lua` にコピーします。配置先を直接編集したときは `chezmoi add` で変更をリポジトリに取り込みます。
+
+`dot_` は配置先の名前の先頭に付くドットを表し、`private_` はそのファイルやディレクトリを所有者だけがアクセスできる権限で配置する指定です。たとえば `chezmoi source-path ~/.config/fish/config.fish` を実行すると、管理元の `dot_config/private_fish/config.fish` のフルパスが分かります。
+
+### 新しい PC に設定を入れる
+
+chezmoi をインストールしたら、次の順でリポジトリを取得し、このリポジトリが管理する `~/.config` の差分を確認してから適用します。
+
+```sh
+chezmoi init https://github.com/konabuta/dotfiles.git
+chezmoi diff --recursive ~/.config
+chezmoi apply ~/.config
+```
+
+### 手元で変更した設定を GitHub に残す
+
+Neovim の起動設定を変更する例です。次の3コマンドで、管理元を編集し、手元に反映する差分を確認してから適用します。
+
+```sh
+chezmoi edit ~/.config/nvim/init.lua
+chezmoi diff ~/.config/nvim/init.lua
+chezmoi apply ~/.config/nvim/init.lua
+```
+
+すでに `~/.config/nvim/init.lua` を直接編集している場合は、上の3コマンドの代わりに `chezmoi add ~/.config/nvim/init.lua` を実行します。ここまでで管理元と配置先の内容がそろいます。この構成では Git のコミットと push は手動です。管理元で `git diff` を読み、変更をコミットして作業中のブランチを GitHub に push します。
+
+```sh
+cd ~/.local/share/chezmoi
+git status -sb
+git diff -- dot_config/nvim/init.lua
+git add -- dot_config/nvim/init.lua
+git commit -m "Update Neovim startup settings"
+git push -u origin HEAD
+```
+
+`~/.config/nvim` で別途 `git init` している場合、そこで作ったコミットは配置先だけの履歴です。この dotfiles の PR に含める変更は、上の管理元でコミットします。
+
+別の PC で `main` に入った変更を受け取るときは、管理元の `main` ブランチで `git pull --ff-only` を実行し、`chezmoi diff --recursive ~/.config` で内容を確認してから `chezmoi apply ~/.config` で反映します。
+
+## 管理している設定ファイル
 
 | 用途 | リポジトリ内 | 配置先 | 内容 |
 | --- | --- | --- | --- |
