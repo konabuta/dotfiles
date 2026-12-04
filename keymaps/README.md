@@ -2,39 +2,25 @@
 
 Neovim と Lazygit の設定から、今回の操作をまとめた `keymaps-prd.md` を作ります。内容を確認したら、同じ PRD からキーマップアプリとデスクトップ壁紙を作れます。
 
-## 1. Codex・GitHub Copilot に配置する
+## 1. 今の設定から PRD を作る
 
-このリポジトリを chezmoi のソースとして取得した環境で、次を実行します。
+dotfiles リポジトリを開き、Codex または GitHub Copilot の入力欄に次のように入力します。
 
-```sh
-mkdir -p ~/.agents/skills ~/.copilot/skills
-chezmoi apply ~/.agents/skills/keymaps-prd ~/.agents/skills/generate-keymaps
-chezmoi apply ~/.copilot/skills/keymaps-prd ~/.copilot/skills/generate-keymaps
+```text
+keymaps/skills/keymaps-prd/SKILL.md を読んで、今の設定から新しい PRD を作ってください。
 ```
-
-Codex は `~/.agents/skills/` のリンクから、このリポジトリの `keymaps/skills/` を直接参照します。Copilot のリンクも同じスキルを指します。旧構成から移行する場合は、`~/.agents/skills/` にある同名の実ディレクトリを退避してから上の手順を実行してください。セットアップは Copilot にログインする前でも実行できます。[Copilot CLI のスキル配置](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) · [VS Code のスキル配置](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
-
-## 2. 今の設定から PRD を作る
-
-使うエージェントの入力欄に、次のように入力します。
-
-| 入力欄 | 入力例 |
-| --- | --- |
-| GitHub Copilot CLI・VS Code の Copilot Chat（エージェントモード） | `/keymaps-prd 今の設定で作成して` |
-| Codex | `$keymaps-prd 今の設定で作成して` |
 
 普段は `$XDG_CONFIG_HOME` または `~/.config` を読みます。適用前の設定を試す場合は、入力に「chezmoi の dot_config を使って」と加えてください。
 
 返された PRD を開いて、キー、モード、使える場面、操作結果、定義元を確認します。生成例の `q` は Oil と package.json プレビューで別々の行に現れます。[生成例](examples/keymaps-prd.md)
 
-## 3. アプリと壁紙を作る
+## 2. アプリと壁紙を作る
 
 次の例でパスを今回の PRD の保存先に置き換えます。
 
-| 入力欄 | 入力例 |
-| --- | --- |
-| GitHub Copilot CLI・VS Code の Copilot Chat（エージェントモード） | `/generate-keymaps ./今回の作業先/keymaps-prd.md` |
-| Codex | `$generate-keymaps ./今回の作業先/keymaps-prd.md` |
+```text
+keymaps/skills/generate-keymaps/SKILL.md の手順で、./今回の作業先/keymaps-prd.md から生成してください。
+```
 
 依頼文の末尾に「アプリのみ」または「壁紙のみ」を付けると、同じ PRD から好きな方を先に作れます。省略すると両方を作ります。
 
@@ -55,5 +41,3 @@ PRD のひな形は、Inkdrop の計画記入例から要件・フェーズ・�
 | 設定の調査と PRD の作り方 | [PRD スキル](skills/keymaps-prd/SKILL.md) |
 | PRD の見出し・記入方法 | [PRD テンプレート](skills/keymaps-prd/references/keymaps-prd-template.md) |
 | 実装と成果物の検証 | [生成スキル](skills/generate-keymaps/SKILL.md) |
-
-配置後は、このフォルダで編集したスキルや追加したファイルを両エージェントが同じリンクから参照します。
