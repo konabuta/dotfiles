@@ -17,6 +17,8 @@
 | Herdr | [`~/.config/herdr/config.toml`](dot_config/herdr/config.toml) | テーマ、端末表示、サイドバー、ペインやワークスペースの操作キー。 |
 | Karabiner-Elements | [`~/.config/karabiner/karabiner.json`](dot_config/private_karabiner/private_karabiner.json) | キーボード入力の割り当てを変えるルール。 |
 
+<a name="neovim-の設定を探す"></a>
+
 <details>
 <summary>Neovim の設定を用途別に探す</summary>
 
@@ -35,6 +37,8 @@
 
 </details>
 
+<a name="copilot-を使い始める"></a>
+
 <details>
 <summary>Neovim の Copilot 認証と Lazygit の前提ツール</summary>
 
@@ -46,9 +50,11 @@ Lazygit で差分を表示するには `delta`（Brewfile の `git-delta`）が�
 
 </details>
 
+<a name="ローカルの-config-と-github-の連携"></a>
+
 ## 設定を適用・更新する
 
-この環境では `~/.local/share/chezmoi/` が Git の作業ディレクトリです。たとえば `dot_config/nvim/init.lua` を編集し、`chezmoi apply` を実行すると、その内容が `~/.config/nvim/init.lua` に反映されます。
+この環境では `~/.local/share/chezmoi/` が Git の作業ディレクトリです。たとえば `dot_config/nvim/init.lua` を編集し、`chezmoi apply ~/.config/nvim/init.lua` を実行すると、その内容が `~/.config/nvim/init.lua` に反映されます。
 
 リポジトリ内の `dot_` は配置先の先頭のドットを、`private_` は所有者だけがアクセスできる権限を表します。設定の編集元は `chezmoi source-path ~/.config/fish/config.fish` のように調べられます。
 
@@ -61,6 +67,34 @@ chezmoi init https://github.com/konabuta/dotfiles.git
 chezmoi diff --recursive ~/.config
 chezmoi apply ~/.config
 ```
+
+#### Homebrew のツールも導入する場合
+
+Homebrew が入った Mac では、まず [Brewfile](dot_config/Brewfile) の内容を確認します。Fish や Neovim のほか、GUI アプリやフォントも含まれます。現在の環境で不足している項目は、次のコマンドで確認できます。
+
+```sh
+brew bundle check --verbose --file ~/.config/Brewfile
+```
+
+一覧のツールをまとめて導入する場合に実行します。
+
+```sh
+brew bundle install --file ~/.config/Brewfile
+```
+
+#### Fish プラグインを復元する場合
+
+Fish がすでに使える環境なら、設定を配置したあと、この手順から始められます。ターミナルで `fish` を起動し、以下を実行します。初回は Fisher の関数を読み込み、`fisher update` で配置済みの [fish_plugins](dot_config/private_fish/fish_plugins) に従ってプラグインを揃えます。[Fisher 公式ガイド](https://github.com/jorgebucaran/fisher#using-your-fish_plugins-file)
+
+```fish
+if not type -q fisher
+    curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
+end
+fisher update
+fisher list
+```
+
+一覧に `jorgebucaran/fisher`、`ilancosman/tide@v6`、`patrickf1/fzf.fish` が表示されれば復元完了です。
 
 ### 手元で変更した設定を GitHub に残す
 
@@ -112,6 +146,8 @@ PR の **Checks** タブで **Validate dotfiles** を開き、最初に失敗し
 - **Start Neovim with a fresh profile** で止まったら、プラグインの導入ログと Neovim の起動エラーを確認します。エラーが見当たらなければ、`lua/config/keymaps.lua` が読み込まれ、`ss` が登録されるかを確認します。
 
 </details>
+
+<a name="キーマップを作る"></a>
 
 ## 関連ツール
 
