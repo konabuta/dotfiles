@@ -1,5 +1,11 @@
 # Keymaps PRD
 
+## 依頼原文・関連資料
+
+> いまある dotfile から keymap アプリおよびwallpaper画像を生成するハーネス(skill, command, など) を作成せよ
+
+- 関連資料：[ハーネスの要件をまとめた Issue #12](https://github.com/konabuta/dotfiles/issues/12)
+
 ## 要件の整理
 
 Neovim で編集中に、やりたい操作から押すキーを引けるようにする。ブラウザでは詳細を調べ、デスクトップでは壁紙を見て操作に戻れることを目標にする。
@@ -124,6 +130,10 @@ Waku の静的な `/` に用途別の表を置く。たとえばタブを閉じ�
 ## 決定事項・未解決事項
 
 LSP 行は Copilot 以外の LSP が接続したバッファに適用する。`gI` は vtsls が付いた TypeScript / TSX ではソース定義へ移動する。埋め込み Lazygit の `e` は編集コマンドの上書き（`nvim/lua/utils/lazygit.lua:44`）として含める。blink.cmp のプリセットと mini.diff の空文字による無効化は操作一覧の対象外。
+
+## 仮定・その根拠
+
+依頼ではアプリと壁紙の生成を指定している。壁紙の枚数・寸法・配色は依頼原文に指定がないため、この例では [PRD スキルの既定値](../skills/keymaps-prd/SKILL.md) を採用し、Retina・Ultrawide の Light・Dark 版を計4枚作る。
 
 ## 受け入れ条件
 
