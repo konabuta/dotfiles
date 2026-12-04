@@ -36,7 +36,15 @@ Copilot 用の2つのディレクトリは、共通のスキルを指すシン�
 | GitHub Copilot CLI・VS Code の Copilot Chat（エージェントモード） | `/generate-keymaps ./今回の作業先/keymaps-prd.md` |
 | Codex | `$generate-keymaps ./今回の作業先/keymaps-prd.md` |
 
-毎回新しい作業先で静的ページと4枚の PNG を作ります。ページから Retina・Ultrawide の Light・Dark 版を開き、文字の読みやすさとキー表記を確認できます。
+依頼文の末尾に「アプリのみ」または「壁紙のみ」を付けると、同じ PRD から好きな方を先に作れます。省略すると両方を作ります。
+
+| 対象 | 出力 | 必要な環境 |
+| --- | --- | --- |
+| アプリのみ | Waku の静的ページ。出力先で `npm install`、`npm run build` | Python 3.9 以降、Node.js（22.15 以降の 22 系、24 系、26 系）、npm |
+| 壁紙のみ | Retina・Ultrawide の Light・Dark PNG 計4枚 | Python 3.9 以降、Pillow、Menlo または DejaVu Sans Mono などの等幅フォント |
+| 両方 | 壁紙のダウンロードリンクを含むアプリ | 上記の両方 |
+
+先にアプリを作った場合は、「この PRD から壁紙のみを、アプリの `public/wallpapers` に生成して」と依頼して再ビルドします。配置された画像のリンクがページに現れます。各回とも生成先には新しいディレクトリを使います。
 
 ## 編集するファイル
 
@@ -47,4 +55,4 @@ Copilot 用の2つのディレクトリは、共通のスキルを指すシン�
 | Codex CLI のスラッシュコマンド | [コマンド](commands/keymaps-prd.md) |
 | 実装と成果物の検証 | [生成スキル](skills/generate-keymaps/SKILL.md) |
 
-このフォルダが編集元です。変更後は上の `chezmoi apply` で 両エージェントの読み込み先に反映します。
+このフォルダが編集元です。変更後は上の `chezmoi apply` で両エージェントの読み込み先に反映します。
