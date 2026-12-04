@@ -7,12 +7,12 @@ Neovim と Lazygit の設定から、今回の操作をまとめた `keymaps-prd
 このリポジトリを chezmoi のソースとして取得した環境で、次を実行します。
 
 ```sh
-mkdir -p ~/.agents/skills ~/.codex/prompts ~/.copilot/skills
-chezmoi apply ~/.agents/skills/keymaps-prd ~/.agents/skills/generate-keymaps ~/.codex/prompts/keymaps-prd.md
+mkdir -p ~/.agents/skills ~/.copilot/skills
+chezmoi apply ~/.agents/skills/keymaps-prd ~/.agents/skills/generate-keymaps
 chezmoi apply ~/.copilot/skills/keymaps-prd ~/.copilot/skills/generate-keymaps
 ```
 
-Copilot 用の2つのディレクトリは、共通のスキルを指すシンボリックリンクです。セットアップは Copilot にログインする前でも実行できます。[Copilot CLI のスキル配置](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) · [VS Code のスキル配置](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+Codex は `~/.agents/skills/` のリンクから、このリポジトリの `keymaps/skills/` を直接参照します。Copilot のリンクも同じスキルを指します。旧構成から移行する場合は、`~/.agents/skills/` にある同名の実ディレクトリを退避してから上の手順を実行してください。セットアップは Copilot にログインする前でも実行できます。[Copilot CLI のスキル配置](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) · [VS Code のスキル配置](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
 
 ## 2. 今の設定から PRD を作る
 
@@ -23,7 +23,7 @@ Copilot 用の2つのディレクトリは、共通のスキルを指すシン�
 | GitHub Copilot CLI・VS Code の Copilot Chat（エージェントモード） | `/keymaps-prd 今の設定で作成して` |
 | Codex | `$keymaps-prd 今の設定で作成して` |
 
-普段は `$XDG_CONFIG_HOME` または `~/.config` を読みます。適用前の設定を試す場合は、入力に「chezmoi の dot_config を使って」と加えてください。`/prompts:keymaps-prd` を利用できる Codex CLI では、同じ手順をスラッシュコマンドから呼べます。
+普段は `$XDG_CONFIG_HOME` または `~/.config` を読みます。適用前の設定を試す場合は、入力に「chezmoi の dot_config を使って」と加えてください。
 
 返された PRD を開いて、キー、モード、使える場面、操作結果、定義元を確認します。生成例の `q` は Oil と package.json プレビューで別々の行に現れます。[生成例](examples/keymaps-prd.md)
 
@@ -54,7 +54,6 @@ PRD のひな形は、Inkdrop の計画記入例から要件・フェーズ・�
 | --- | --- |
 | 設定の調査と PRD の作り方 | [PRD スキル](skills/keymaps-prd/SKILL.md) |
 | PRD の見出し・記入方法 | [PRD テンプレート](skills/keymaps-prd/references/keymaps-prd-template.md) |
-| Codex CLI のスラッシュコマンド | [コマンド](commands/keymaps-prd.md) |
 | 実装と成果物の検証 | [生成スキル](skills/generate-keymaps/SKILL.md) |
 
-このフォルダが編集元です。変更後は上の `chezmoi apply` で両エージェントの読み込み先に反映します。
+配置後は、このフォルダで編集したスキルや追加したファイルを両エージェントが同じリンクから参照します。
