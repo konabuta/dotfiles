@@ -8,6 +8,28 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 COLUMNS = ["キー", "モード", "場面", "操作結果", "定義元（ファイルと行）"]
+# A quoted path can contain the same comma used to separate source locations.
+SOURCE_ITEM = re.compile(
+    r"(?:(?P<fence>`+)(?P<quoted>[^`]+)(?P=fence)|(?P<bare>[^`、,]+))"
+    r"\s*(?P<separator>[、,]|$)"
+)
+
+
+def read_sources(cell):
+    locations = []
+    while cell:
+        item = SOURCE_ITEM.match(cell)
+        if not item:
+            break
+        location = (item["quoted"] or item["bare"]).strip()
+        lines = re.fullmatch(r".+:([1-9]\d*)(?:-([1-9]\d*))?", location)
+        if not lines or (lines[2] and int(lines[2]) < int(lines[1])):
+            break
+        locations.append(location)
+        if not item["separator"]:
+            return ", ".join(locations)
+        cell = cell[item.end():].lstrip()
+    raise ValueError("expected file:line or file:start-end for each source")
 
 
 def read_bindings(prd):
@@ -40,11 +62,15 @@ def read_bindings(prd):
             raise ValueError(f"{prd}:{number}: expected the five operation columns")
         if all(re.fullmatch(r":?-{3,}:?", v) for v in cells):
             continue
-        key, mode, context, action, source = [
-            re.sub(r"^(`+)(.*)\1$", r"\2", v).replace(r"\|", "|") for v in cells
+        key, mode, context, action = [
+            re.sub(r"^(`+)(.*)\1$", r"\2", v).replace(r"\|", "|") for v in cells[:4]
         ]
-        if not all([key, mode, context, action]) or not re.fullmatch(r".+:[1-9]\d*", source):
-            raise ValueError(f"{prd}:{number}: incomplete binding or file:line reference")
+        if not all([key, mode, context, action]):
+            raise ValueError(f"{prd}:{number}: incomplete binding")
+        try:
+            source = read_sources(cells[4].replace(r"\|", "|"))
+        except ValueError as error:
+            raise ValueError(f"{prd}:{number}: {error}") from None
         records.append(dict(group=group or context, key=key, mode=mode,
                             context=context, action=action, source=source))
     if not records:

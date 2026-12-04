@@ -6,7 +6,12 @@ import './style.css';
 type Binding = (typeof data.bindings)[number];
 
 function KeySequence({ sequence }: { sequence: string }) {
-  const tokens = sequence.match(/<[^>]+>|./gu) ?? [];
+  const namedKey = /^(?:Space|Backslash|Esc|Escape|Tab|Enter|Return|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Left|Right|Up|Down|F\d{1,2})$/iu;
+  const chord = /^(?:Ctrl|Control|Alt|Option|Meta|Shift|Cmd|Command|Super)\+.+$/iu;
+  let tokens = sequence.split(/\s+→\s+/u);
+  if (tokens.length === 1 && !namedKey.test(sequence) && !chord.test(sequence)) {
+    tokens = sequence.match(/<[^>]+>|./gu) ?? [];
+  }
   return <span className="sequence" aria-label={sequence}>{tokens.map((token, index) =>
     <kbd key={index}>{token}</kbd>
   )}</span>;
