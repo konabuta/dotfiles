@@ -46,6 +46,8 @@ Copilot 用の2つのディレクトリは、共通のスキルを指すシン�
 
 先にアプリを作った場合は、「この PRD から壁紙のみを、アプリの `public/wallpapers` に生成して」と依頼して再ビルドします。配置された画像のリンクがページに現れます。各回とも生成先には新しいディレクトリを使います。
 
+PRD のひな形は、Inkdrop の計画記入例から要件・フェーズ・依存関係・リスク・複雑度・着手確認を取り出し、キーマップ固有の操作表と受け入れ条件を加えたものです。[元の記入例](https://github.com/inkdropapp/note-driven-agentic-coding-workflow/blob/596bc5c1d56dabb4122e4774a11296ebe9ff3a3e/commands/plan.md?plain=1#L37-L92) · [テンプレート](skills/keymaps-prd/references/keymaps-prd-template.md) · [記入済みの PRD](examples/keymaps-prd.md)
+
 ## 編集するファイル
 
 | 変更したい内容 | 編集元 |
