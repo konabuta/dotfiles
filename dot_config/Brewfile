@@ -13,6 +13,7 @@ brew "git-delta"
 brew "d-kuro/tap/gwq"
 
 brew "neovim"
+brew "imagemagick"
 brew "stylua"
 brew "tree-sitter-cli"
 brew "ripgrep"

@@ -12,8 +12,21 @@ icons.mock_nvim_web_devicons()
 require("utils.tabline").setup()
 require("utils.statusline").setup()
 
+-- iTerm2 3.7 の Kitty Graphics Protocol には画像データを直接送る。
+table.insert(require("snacks.image.terminal").envs(), 1, {
+	name = "iterm2",
+	terminal = "iterm2",
+	supported = true,
+	remote = true,
+})
+
 -- 検索、通知、編集時の表示に使う Snacks の機能。
 require("snacks").setup({
+	image = {
+		enabled = true,
+		formats = { "png", "jpg", "jpeg", "webp", "gif", "bmp", "tiff", "heic", "avif" },
+		doc = { enabled = false },
+	},
 	picker = {
 		enabled = true,
 		-- 0 件のときも一覧を開き、キー入力が反映されたことが分かるようにする。

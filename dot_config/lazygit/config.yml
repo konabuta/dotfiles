@@ -1,4 +1,5 @@
 gui:
+  sidePanelWidth: 0.25
   mouseEvents: false
 git:
   autoFetch: false

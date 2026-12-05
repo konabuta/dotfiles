@@ -7,3 +7,29 @@ require("oil").setup({
 	float = { max_width = 200, border = "rounded" },
 	preview_win = { update_on_cursor_moved = true },
 })
+
+-- Snacks の読み込み表示をファイル編集扱いにせず、次の項目へ移動できるようにする。
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("OilImagePreview", { clear = true }),
+	pattern = "image",
+	callback = function(event)
+		if vim.b[event.buf].oil_preview_buffer then
+			vim.bo[event.buf].buftype = "nofile"
+		end
+	end,
+})
+
+-- Oil の一時バッファはパーサーだけ設定されるため、Markdown の表示プラグインに filetype を伝える。
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	group = vim.api.nvim_create_augroup("OilMarkdownPreview", { clear = true }),
+	callback = function(event)
+		local buf = vim.bo[event.buf]
+		if not vim.w.oil_preview or buf.buftype ~= "nofile" or buf.filetype ~= "" then
+			return
+		end
+		local parser = vim.treesitter.get_parser(event.buf)
+		if parser and parser:lang() == "markdown" then
+			buf.filetype = "markdown"
+		end
+	end,
+})
