@@ -10,6 +10,18 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
+-- 文章は単語の区切りで折り返し、続きの行にもインデントを引き継ぐ。
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("ProseWrapping", { clear = true }),
+	pattern = { "markdown", "text", "gitcommit" },
+	desc = "Wrap prose at word boundaries and preserve indentation",
+	callback = function()
+		vim.opt_local.wrap = true
+		vim.opt_local.linebreak = true
+		vim.opt_local.breakindent = true
+	end,
+})
+
 -- カーソル行の強調は、現在操作しているウィンドウだけに表示する。
 local cursorline_group = vim.api.nvim_create_augroup("ActiveWindowCursorline", { clear = true })
 
