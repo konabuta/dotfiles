@@ -4,6 +4,7 @@ vim.pack.add({
 	"https://github.com/folke/todo-comments.nvim",
 	"https://github.com/b0o/incline.nvim",
 	"https://github.com/craftzdog/solarized-osaka.nvim",
+	"https://github.com/scottmckendry/cyberdream.nvim",
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -24,6 +25,7 @@ vim.pack.add({
 	"https://github.com/zbirenbaum/copilot.lua",
 })
 
+require("plugins.markdown_theme")
 require("plugins.ui")
 require("plugins.navigation")
 require("plugins.syntax")
