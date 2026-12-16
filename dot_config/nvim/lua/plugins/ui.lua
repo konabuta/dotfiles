@@ -1,6 +1,7 @@
 -- Vivid の配色を使い、エディターの背景に端末の背景を透かす。
 require("solarized-osaka").setup({
 	transparent = true,
+	terminal_colors = false,
 })
 vim.cmd.colorscheme("solarized-osaka-vivid")
 
