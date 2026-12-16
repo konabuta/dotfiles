@@ -89,10 +89,13 @@ opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldlevel = 99
 
 -- 短い通知は画面右下に表示し、長い出力はスクロールできるペインに送る。
+-- 表示時間とコマンドライン領域の最大高さ（画面に対する %）は 'messagesopt' で指定する。
+opt.messagesopt:append({ "timeout:5000", "maxheight:50" })
 require("vim._core.ui2").enable({
 	msg = {
-		target = "msg",
 		targets = {
+			-- 指定のない種類のメッセージは右下のメッセージウィンドウに表示する。
+			default = "msg",
 			-- 入力したコマンドの出力は種類に関係なく、次のキー入力まで下部に表示する。
 			typed_cmd = "cmd",
 			emsg = "pager",
@@ -112,8 +115,7 @@ require("vim._core.ui2").enable({
 			wildlist = "cmd",
 			confirm = "cmd",
 		},
-		cmd = { height = 0.5 },
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })
