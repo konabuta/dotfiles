@@ -41,13 +41,18 @@ set -gx PATH $HOME/.cargo/bin $PATH
 
 set -l ROOT_PATH (dirname (status --current-filename))
 
+# OS 別の設定は、このリポジトリで管理しているものだけ読み込む。
+set -l OS_CONFIG
 switch (uname)
     case Darwin
-        source $ROOT_PATH/config-mac.fish
+        set OS_CONFIG $ROOT_PATH/config-mac.fish
     case Linux
-        source $ROOT_PATH/config-linux.fish
+        set OS_CONFIG $ROOT_PATH/config-linux.fish
     case '*'
-        source $ROOT_PATH/config-windows.fish
+        set OS_CONFIG $ROOT_PATH/config-windows.fish
+end
+if test -f $OS_CONFIG
+    source $OS_CONFIG
 end
 
 set LOCAL_CONFIG $ROOT_PATH/config-local.fish
