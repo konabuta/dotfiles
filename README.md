@@ -131,7 +131,7 @@ GitHub Actions の **Dotfiles CI** は、`main` 向けの PR を作成・再オ�
 | ステップ | 確認すること |
 | --- | --- |
 | `actions/checkout` | 検証対象のコードをランナーに取得します。リポジトリへの権限は読み取りのみで、認証情報はチェックアウト後の Git 設定に残しません。 |
-| **Install check tools** | Fish をパッケージマネージャーから導入し、Neovim 0.12.6 と StyLua 2.6.0 を公式リリースから取得します。2つのバージョンはワークフローの `NEOVIM_VERSION` と `STYLUA_VERSION` で指定しています。 |
+| **Install check tools** | Fish をパッケージマネージャーから導入し、Neovim 0.13.0 と StyLua 2.6.0 を公式リリースから取得します。2つのバージョンはワークフローの `NEOVIM_VERSION` と `STYLUA_VERSION` で指定しています。 |
 | **Check formatting and syntax** | StyLua で Neovim の Lua ファイルの整形を確認します。Fish の2ファイルと Brewfile は構文だけをチェックし、Karabiner の JSON と Herdr の TOML は Python で読み込めることを確認します。 |
 | **Start Neovim with a fresh profile** | `dot_config/nvim` を一時ディレクトリにコピーし、設定・データ・状態・キャッシュの場所をすべてその下に切り替えてヘッドレスで起動します。初回の `vim.pack` によるプラグイン導入を通り、起動エラーが出た場合や、設定ファイルで定義した `ss` キーマップが見つからない場合は、ジョブが失敗します。 |
 
