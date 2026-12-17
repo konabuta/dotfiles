@@ -14,6 +14,7 @@ local picker = Snacks.picker
 vim.keymap.set("n", ";f", function()
 	picker.files({ hidden = true })
 end, { desc = "Find files including hidden files" })
+vim.keymap.set("n", "nf", picker.explorer, { desc = "Open file explorer" })
 vim.keymap.set("n", ";r", function()
 	picker.grep({ hidden = true })
 end, { desc = "Search text including hidden files" })
