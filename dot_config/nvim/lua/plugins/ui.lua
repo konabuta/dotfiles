@@ -31,6 +31,7 @@ require("snacks").setup({
 		enabled = true,
 		-- 0 件のときも一覧を開き、キー入力が反映されたことが分かるようにする。
 		sources = {
+			explorer = { hidden = true, ignored = true },
 			diagnostics = { show_empty = true },
 			notifications = { show_empty = true },
 			git_diff = { show_empty = true },
