@@ -38,6 +38,8 @@ map("n", "sl", "<C-w>l", { desc = "Focus right window" })
 
 map("n", "<C-m>", "<C-i>", { desc = "Jump forward in the jump list" })
 
+map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+
 -- o/O で開いた行から、自動挿入されたコメントの続きを消して入力する。
 map("n", "<leader>o", 'o<Esc>^"_Da', { desc = "Open line below without continuing comment" })
 map("n", "<leader>O", 'O<Esc>^"_Da', { desc = "Open line above without continuing comment" })
