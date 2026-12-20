@@ -4,6 +4,9 @@ require("mini.pairs").setup({ modes = { command = true } })
 local icons = require("mini.icons")
 
 require("blink.cmp").setup({
+	enabled = function()
+		return vim.bo.filetype ~= "markdown"
+	end,
 	keymap = { preset = "enter" },
 	completion = {
 		accept = { auto_brackets = { enabled = true } },
