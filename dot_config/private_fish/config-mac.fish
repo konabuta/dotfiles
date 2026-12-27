@@ -1,3 +1,6 @@
+# Use cyan for directories in macOS ls
+set -gx LSCOLORS gxfxcxdxbxegedabagacad
+
 if type -q eza
     alias ll "eza -l -g --icons=auto"
     alias lla "ll -a"
